@@ -275,7 +275,7 @@ To just see one of the images a `ul` tag container for the `li` tags will set th
 +-----------------------------------+
 ```
 
-#### Buttons
+#### Main buttons
 To make the slideshow works witht he buttons one we press one of the buttons it will affect the `position: right` of the images container and it will move dependind of the position that already have.
 
 First it will get all the images as an array and set the variable that will control the position of the images like the following example:
@@ -495,8 +495,169 @@ function changeText (number) {
 #### Lazy load images
 
 This is an specification that will help to load the document faster.
+we'll load the images after the document is loaded, and for that we'll use `<img>` tags with `data atributes`, indicating the src of each image.
+
+```
+	<img data-src="marvel-heroes/marvel.jpg" alt="">
+	<img data-src="marvel-heroes/avengers.jpg" alt="">
+	<img data-src="marvel-heroes/Deadpool.jpg" alt="">
+	<img data-src="marvel-heroes/ironman.jpg" alt="">
+	<img data-src="marvel-heroes/thor.jpeg" alt="">
+```
+
+Affter that, we will set an `event listener` that will action the `function loop` that will apply the `img src`.
+
+```
+document.addEventListener("DOMContentLoaded", function setImage () {
+		var i = 0;
+		var image = document.getElementsByTagName("img");
+	
+		function myLoop(){                 
+		    var imageSrc = image[i].dataset.src;
+		    image[i].src = imageSrc;
+		    i++;                     
+		    if (i < image.length) {   
+		      myLoop();             			    
+		    }                       		
+		}
+		
+		myLoop(); 
+}
+```
 
 ### Dependencies
+
+```
++-------------+-----------------+-----------------+--------------+----------------+-------------------+
+|   Window    |   User          |   Main images   |   Text Box   |                |    Counter        |
+|             |  Actions        |     frame       |              |  Transition    |   Variables       |
+|             |                 |                 |              |                |                   |
++-------------+-----------------+-----------------+--------------+----------------+-------------------+
+|                                                                                                     |
+| The DOM                        The lazy load                                                        |
+| content is+----------------->  charge the images  The first text                                    |
+| loaded    +--------------------------------------> content is                                       |
+|                                                   loaded                                            |
+| It shows                                             +                                              |
+| the first  <-----------------------------------------+                                              |
+| image and                                                       The transitions                     |
+| his text                                                        are activated                       |
+|     +       The user pass                                       and shows the                       |
+|     +-----> the mouse over +--------------------------------->  buttons and reel                    |
+|                                                                       +                             |
+| It shows                                                              |                             |
+| the overlay  <--------------------------------------------------------+                             |
+| buttons and                                                                                         |
+| reel                                                                                                |
++-----------------------------------------------------------------------------------------------------+
+
+```
+
+When the user press one of the **main frame buttons**
+
+```
++-----------------------------------------------------------------------------------------------------+
+|                                                                                                     |
+|                                             USE CASE ONE                                            |
+|                                                                                                     |
++-------------+-----------------+-----------------+--------------+----------------+-------------------+
+|   Window    |   User          |   Main images   |   Text Box   |                |    Counter        |
+|             |  Actions        |     frame       |              |  Transition    |   Variables       |
+|             |                 |                 |              |                |                   |
++-------------+-----------------+-----------------+--------------+----------------+-------------------+
+| It shows                                                                                            |
+| the overlay                                                                                         |
+| buttons and                                                                                         |
+| reel                                                                                                |
+|    + +        The user         The images move                                      The counter     |
+|    | |        clicks on the    to the left, because +---------------------------->  variable-adds   |
+|    | +------> right main  +--->it adds pixels to    +                               one number      |
+|    |          button           the right position                                        ^          |
+|    |                                                                                     |          |
+|    |          The user left                       The text box                           |          |
+|    |          the hover area  <---------------+  change to match   <---------------------+          |
+|    |               +                             with the variable                                  |
+|    |               |                                 number                                         |
+|    |               |                                                                                |
+|    |               |                                                                                |
+|    |               |                                            The transition    The Itahideithe   |
+|    |               |                                            is activaterd    +-->abuttonsdtood  |
+|    |               +------------------------------------------> and this hide +-> this hide the     |
+|    |                                                            the buttonshi   ilsel with thumbna  |
+|    |                                                                                                |
+|    |                                                                                                |
+|    |            The user         The images move                                                    |
+|    +----------> clicks on the    to the left                                       The variable     |
+|                 left main   +--> because it   +---------------------------------->-subtracts-one    |
+|                 button           subtract pixels                                   number of its    |
+|                                  for the right                                     value            |
+|                                  position                                                ^          |
+|                                                    The text box                          |          |
+|                 The user left                     change to match  <---------------------+          |
+|                 the hover area  <---------------+ with the variable                                 |
+|                    +                                  number                                        |
+|                    |                                                                                |
+|                    |                                                                                |
+|                    |                                            The transition    The Itahideithe   |
+|                    |                                            is activaterd    +-->abuttonsdtood  |
+|                    +------------------------------------------> and this hide +-> this hide the     |
+|                                                                 the buttonshi   ilsel with thumbna  |
+|                                                                                                     |
+|                                                                                                     |
++-----------------------------------------------------------------------------------------------------+
+
+```
+
+When the user press one of the **thumbnails in the reel**.
+
+```
++-----------------------------------------------------------------------------------------------------+
+|                                                                                                     |
+|                                             USE CASE TWO                                            |
+|                                                                                                     |
++-------------+-----------------+-----------------+--------------+----------------+-------------------+
+|   Window    |   User          |   Main images   |   Text Box   |                |    Counter        |
+|             |  Actions        |     frame       |              |  Transition    |   Variables       |
+|             |                 |                 |              |                |                   |
++-------------+-----------------+-----------------+--------------+----------------+-------------------+
+| It shows                                                                                            |
+| the o^erlay                                                                                         |
+| buttons and                                                                                         |
+| reel                                                                                                |
+|     +                                                                             The variable      |
+|     |         Clicks in                                                           change to the     |
+|     +-------> one of the +------------------------------------------------------> specific number   |
+|               thumbnails                                                          of the image      |
+|                                                                                       +  +          |
+|                                                        +------------------------------+  |          |
+|                                                        |                                 v          |
+|                                                        v                          It, activate a    |
+|                                                  The text change                  function to read  |
+|                                                  to match with                    this number and   |
+|                                                  the variable                     match it with the |
+|                                                  number                           specific right    |
+|               Removes the       The main image                                    position for the  |
+|               mouse for         change its                                        main frame        |
+|               the main   <-----+right position                                            +         |
+|               frame             to match with    <----------------------------------------+         |
+|                +                the one that the                                                    |
+|                |                function indicates                                                  |
+|                |                +---------------+                                                   |
+|                |                |This functions |                                                   |
+|                |                |only works when|                                                   |
+|                |                |the user press |                                                   |
+|                |                |one of the     |                                                   |
+|                |                |thumbnails     |                                                   |
+|                |                +---------------+                                                   |
+|                |                                              Hides the main                        |
+|                |                                              buttons and the                       |
+|                +--------------------------------------------> reel of thumbnails                    |
+|                                                                                                     |
+|                                                                                                     |
++-----------------------------------------------------------------------------------------------------+
+
+```
+
 ### Operating ranges
 ### Execution flow
 ### Test cases
