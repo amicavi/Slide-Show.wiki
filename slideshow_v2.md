@@ -1,0 +1,502 @@
+#Slideshow V2
+
+There is a v1 of the slide show that only works with buttons and changing the display property, for this we'll make some improvements to get a better experience.
+
+##Problem
+Complete a slideshow project with specific requirements to practice and learn more.
+
+##Background
+Previously we made a [version1](https://github.com/amicavi/Slide-Show) that only have a frame with images and two button and the movements were controlled with the display property
+
+##Constrains
+
+- The buttons.
+	- Needs to be hidden and make transitions effect.
+	- They display when the mouse is over the image.
+	- They will show at the sides and over of the images.
+- The reel of images.
+	- Needs to be hidden and make transitions effect.
+	- It'll have its own buttons.
+	- When the user press one of the images, the main image needs to change to be the same as the image selected.
+	- It should look as an infinite carousel
+- The descriptional text box.
+	- Each image must have its own description, and the text needs to change to coincide with the one that is in the main display.
+
+##Hypothesis
+If I develop a slideshow with this specifications, I will learn to modularize a simple project in more even more simple ones, also I will practice to understand more the way that javascript works.
+
+##Solution proposal
+We can divide the project in the following modules to discover the things that I need to learn or solve:
+
+#### Modules breakdown.
+
+###### 1. In the image area
+
+* How to superimpose allow the button over the images
+* How to do the slide effects?
+
+```
+            +------------------+
+            |                  |
+            |                  |
+            |                  |
+            +------------------+     
+```
+
+###### 2. In the buttons
+
+* How to dissapear and appear the buttons when the mouse is over?
+	- How to make a transition effect?
+	- What div do I need to select to apply the transition?
+* How to control the images with the buttons?
+
+
+
+```
+          +--------+      +--------+
+          |        |      |        |
+          |   /    |      |   \    |
+          |  /     |      |    \   |
+          |  \     |      |    /   |
+          |   \    |      |   /    |
+          |        |      |        |
+          +--------+      +--------+   
+```
+
+###### 3. Reel of images
+
+* How to do the reel?
+* How to slide and hide when the mouse isn't over?
+	- What div do I need to select to apply the transition?
+* How to do the lazy load in the images?
+* How control the images in the main frame with the reel?
+
+```
+         +----------------------------------------+
+         | +----+   +----+   +----+   +----+   +--|
+   <---  | |    |   |    |   |    |   |    |   |  |  -->
+         | +----+   +----+   +----+   +----+   +--|
+         +----------------------------------------+      
+```
+
+###### 4. Text Div
+
+* How to change the content text that corresponds to each image?
+* How to hide the other texts while they not be showing?
+
+```
+         +-------------------------------------+
+         | Lorem Ipsum                         |
+         | ad his scripta blandit partiendo,   |
+         | eum fastidii accumsan euripidis in, |
+         | eum liber hendrerit an              |
+         +-------------------------------------+
+```
+
+#### Assembly proposed
+
+By using transition styles property and overflow hidden in the containers, we can hide the buttons and the thumbnails to show them when the user pass the mouse over the image of the slide show, and just let visible the main frame and the text box.
+
+The buttons will go from the sides into the center and the reel of thumbnails will go from down to up, being overlay of the image.
+
+**View when the mouse isn't over:**
+
+```
+         +-------------------------------------+
+         |                                     |
+         |                                     |  
+         |                                     |  
+         |                                     |
+         |                                     |
+         |                                     |
+         +-------------------------------------+
+         | Lorem Ipsum                         |
+         | ad his scripta blandit partiendo,   |
+         | eum fastidii accumsan euripidis in, |
+         | eum liber hendrerit an              |
+         +-------------------------------------+ 
+```
+
+**View when the mouse is over:**
+
+```
+         +-------------------------------------+
+         |                                     |
+         |  /                                \ |  
+         |  \                                / |  
+         |                                     |
+         +-+-----------------------------------+
+         | |   |   |   |   |   |   |   |   |   |
+         +-------------------------------------+
+         | Lorem Ipsum                         |
+         | ad his scripta blandit partiendo,   |
+         | eum fastidii accumsan euripidis in, |
+         | eum liber hendrerit an              |
+         +-------------------------------------+                   
+```
+
+
+### Theory of Operation
+
+In this version the user have 4 options to make some action in the slideshow (also one of this option have anoter 2 option within) and while the user do not click something the slide show will work alone.
+
+```
+                  +--------------------+
+                  |  Get images in an  |
+                  |  array, give them  |
+                  |  a counter number  |
+                  |  into a variable   |
+                  +---------+----------+
+                            |
+                  +---------v----------+
+                  |  The user pass the |
+                  |     mouse over     |
+                  +---------+----------+
+                            |
+                  +---------v----------+
+                  | Appears the control|
+                  | arrows and the reel|
+                  |   of small images  |
+                  +----+-----------+---+
+                       |           |    
+       +---------------v---+   +---v---------------+
+       | buttons control   |   |   Reel of images  |
+       +--+-------+--------+   +------+---------+--+
+          |       |                   |----+    |
+ +--------v-+  +--v-------+   +-------v--+ | +--v-------+
+ | the user |  | the user |   | the user | | | the user |
+ |  press   |  |  press   |   |  select  | | |   press  |
+ |  left    |  |  right   |   |  one of  | | |  one of  |
+ |  button  |  |  button  |   |    the   | | |    the   |
+ +----+-----+  +-----+----+   |  images  | | |  arrows  |
+      |              |        +----+-----+ | |  control |
+ +----v-----+  +-----v----+        |       | +-----+----+
+ | substract|  |add pixels|   +----v-----+ |       |  
+ |  pixels  |  | from the |   | the main | | +-----v----+
+ | from the |  |   right  |   |  image   | | | the reel |
+ |  right   |  | position |   |  change  | | |  moves   |
+ | position |  |  of the  |   |  making  | | | depending|
+ |  of the  |  | container|   |   match  | | |  of the  |
+ | container|  +-----+----+   | with the | | | selecting|
+ +-----+----+        |        |selecting | | |  button  |
+       |             |        |   image  | | +-----+----+       
+       |             |        | using the| |       |
+       |             |        | specific | +-------+ 
+       |             |        |   number | 
+       |             |        |   in a   |          
+       |             |        | variable |
+       |             |        +-----+----+   
+       |             |              |        
+       +-------------+--------------+         
+                     |
+                     +---------+                     
+                               |
+                     +---------v----------+              
+                     |  The number in the |              
+                     |  counter variable  |              
+                     |       change       |                                                
+                     +---------+----------+ 
+                               |
+                   +-----------v------------+
+                   |  The main image at the |     
+                   |  principal frame change|     
+                   +-----------+------------+
+                               |
+                     +---------v----------+              
+                     | The content in the |
+                     |   text box change  |
+                     | matching with the  |
+                     |   number at the    |
+                     |  counter variable  |     
+                     +----------+---------+  
+                                |
+                     +----------v---------+
+                     |  The process start | 
+                     |        again       |
+                     +----------+---------+
+            ^                   |                   ^
+            |                   |                   |
+            +-------------------+-------------------+
+``` 
+
+## Functional specification
+
+#### Initial state
+It shows the main frame image container and the text box.
+
+#### Transitions on
+When the user pass over the main frame image container it appears with transitions styles the sides buttons and the bottom reel of thumbnails options.
+
+#### Options after user actions
+- ###### if the user press one of the buttons
+This affect the rigth position of the main container and change the number of the counter variable that also indicates the text that must be displayed.
+
+- ###### If the user select one of the images at the reel of images
+This change the number of the counter variable that also indicates the text and the image that must be displayed.
+
+#### Transitions off
+When the user remove the mouse to don't be over the image the buttons and the reel of thumbnails make a transition style to be hidden
+
+## Technical spec
+
+### Modules breakdown
+
+#### Main frame
+There will be a list of items that contains images, all with `display: inline` and `float: left` properties to set them one beside the other:
+
+```
++-------------------------------+
+|  window                       |
+|      +---------------------------------------+
+|      | +-----------------------------------+ |
+|      | |        |        |        |        | |
+|      | |  image |  image | image  | image  | |
+|      | |        |        |        |        | |
+|      | +--------+--------------------------+ |
+|      +---images-container--------------------+
+|                               |
++-------------------------------+
+```
+
+To just see one of the images a `ul` tag container for the `li` tags will set the dimensions that will be the same of the images (because we'll use all the images with the same dimensions) and also will `hide the overflow`.
+
+```
++-----------------------------------+
+| Window                            |
+|       +---ul-container----+       |
+|       |                   |       |
+|       |                   |       |
+|       |       image       |       |
+|       |                   |       |
+|       |                   |       |
+|       +-------------------+       |
+|                                   |
+|                                   |
++-----------------------------------+
+```
+
+#### Buttons
+To make the slideshow works witht he buttons one we press one of the buttons it will affect the `position: right` of the images container and it will move dependind of the position that already have.
+
+First it will get all the images as an array and set the variable that will control the position of the images like the following example:
+
+```
+var imageContainer = document.getElementsByTagName("ul");
+var contolPosition = 0;
+```
+- ###### for the right button:
+It will read if the container can move to the right if there still images (the following example is with 400px width images), if is not images it will reset to the first one:
+
+```
+function addRigthPos() {
+	if(contolPosition >= 0 && contolPosition <= 1200){
+		contolPosition = contolPosition + 400;
+    	imageContainer[0].style.right= contolPosition + "px";
+	} else {
+		contolPosition = 0;
+		imageContainer[0].style.right= contolPosition + "px";
+	}
+}
+```
+- ###### for the left button:
+It will read if the container can move to the left if there still images (the following example is with 400px width images), if is not images it will reset to the last one:
+
+```
+function subtractRigthPos() {
+	if (contolPosition >= 400 && contolPosition <= 1600){
+		contolPosition = contolPosition - 400;
+    	imageContainer[0].style.right= contolPosition + "px";
+	} else {
+		contolPosition = 1600;
+    	imageContainer[0].style.right= contolPosition + "px";
+	}
+}
+```
+#### Overlay
+To make the overlay effect for the buttons and the reel of thumbnails, buth will have the style properties:
+
+```
+    z-index:2;
+    position: relative;
+```
+
+Also their div container and the images must have the `position: relative;` property. We can set the positions witht he `left` and `right` position.
+
+#### Transitions
+For the right and the left buttons they will have setting style transitions as the below example (the left positions are just examples):
+
+
+```
+  #left-button {
+      position: relative;
+      left: 183px;
+
+      transition: all .2s ease;
+      -moz-transition: all .2s ease-in;
+      -webkit-transition: all .2s ease-in;
+      -o-transition: all .2s ease-in;
+      -ms-transition: all .2s ease-in;
+  }
+
+  #right-button {
+      position: relative;
+      left: 176px;
+
+      transition: all .2s ease;
+      -moz-transition: all .2s ease-in;
+      -webkit-transition: all .2s ease-in;
+      -o-transition: all .2s ease-in;
+      -ms-transition: all .2s ease-in;
+  }
+```
+
+For the reel of thumbnails, it will have a similar style configuration, but in this case we'll affect the `position: top;` instead of left.
+
+Now, to make all the element move we need to select themain frame image to apply the `hover` effect and we'll select they sibling with a specific class like the example below:
+
+```
+ #mainFrame ~ .control-options
+```
+The before selector means that it will aply the style properties to All `.control-options` `class` elements that are siblings of a `#mainFrame` `id` element.
+
+#### Reel of thumbnails
+To make possible the reel of images movement, we'll have a div with divs inside, that will contain the thumbnails. 
+
+```
+  <div id='image_container'>
+      <div id='image_one' class='images'><img src="image1.gif"></div>
+      <div id='image_two' class='images'><img src="image2.gif"></div>
+      <div id='image_three' class='images'><img src="image3.gif"></div>
+      <div id='image_four' class='images'><img src="image4.gif"></div>
+      <div id='image_five' class='images'><img src="image5.gif"></div>
+  </div>
+```
+
+And to make them move like an infinite carousel:
+
+** 1. First we'll set the left position and get the value to convert it to a number, like the following example: **
+
+
+* After the DOM is loaded, we set the left position.
+
+```
+document.addEventListener("DOMContentLoaded", function () {
+	document.getElementById('image_one').style.left   = '0px';
+	document.getElementById('image_two').style.left   = '0px';
+	document.getElementById('image_three').style.left = '0px';
+	document.getElementById('image_four').style.left  = '0px';
+	document.getElementById('image_five').style.left  = '0px';
+  });
+```
+
+* After, we set the variables for each image and get their values:
+
+```
+	var firstLeft, secondLeft, thirdLeft, fourthLeft, fifthLeft;
+	var firstInter, secondInter, thirdInter, fourthInter, fifthInter;
+	
+	firstLeft  = document.getElementById('image_one').style.left;
+	secondLeft = document.getElementById('image_two').style.left;
+	thirdLeft  = document.getElementById('image_three').style.left;
+	fourthLeft = document.getElementById('image_four').style.left;
+	fifthLeft  = document.getElementById('image_five').style.left;
+```
+
+* And finally we get the values and convert them to numbers (we need one variable for each image because it will have differents positions)
+
+```
+	firstInter   = parseInt(firstLeft.split('px')[0]);
+	secondInter = parseInt(secondLeft.split('px')[0]);
+	thirdInter  = parseInt(thirdLeft.split('px')[0]);
+	fourthInter = parseInt(fourthLeft.split('px')[0]);
+	fifthInter  = parseInt(fifthLeft.split('px')[0]);
+```
+
+** 2. Once we have the values for each image, when the user press one of the reel buttons it will change this values, reading first the actual value and then setting again, like the examples below that just apply to one image (note: if the image is at the beggining it will set the last value for the specific image, taking into consideration that the with of the images is 204px): **
+
+```
+	if (firstInter == 0) {
+		firstLeft = 816 + 'px';
+		setFirstLeft(firstLeft);
+	}else if(firstInter > 0){
+		firstLeft = (firstInter - 204) + 'px';
+		setFirstLeft(firstLeft);
+	};
+	
+	function setFirstLeft (position) {
+		document.getElementById('image_one').style.left = position;
+		console.log('set first position');
+	}
+```
+```
+              - 240px     - 240px     - 240px     - 240px
+
++---------+ +---------+ +---------+ +---------+ +---------+
+|         | |         | |         | |         | |         |
+|firstLeft| |  <--+   | |  <--+   | |  <--+   | | <---+   |
+|         | |         | |         | |         | |         |
++-----+---+ +---------+ +---------+ +---------+ +---------+     ^
+      |                                                         |
+      |                                                         |
+      +---------------------------------------------------------+
+
+                       + 816px
+
+
+```
+
+** 3. And finally to make the desire effect, we will apply a transition style property:
+
+```
+.images {
+	left: 0px;
+	transition: left .3s ease;
+    -moz-transition: left .3s ease-in;
+    -webkit-transition: left .3s ease-in;
+    -o-transition: left .3s ease-in;
+    -ms-transition: left .3s ease-in;
+}
+```
+
+#### Text box
+To get the match between the display image and his text description, we set a variable that knows the image that is in the specific position and depending on this it will change the text.
+
+First we have the variable, that will add one number or substract dependind on the activated buttons (for the reel it will set the number depending on the right position in his container):
+
+```
+var counter = 1;
+console.log(counter);
+```
+
+And then depending os the number of the variable it will change the text:
+
+```
+function changeText (number) {
+	switch(number){
+		case 1 :
+		box.innerHTML = "<p>First text</p>";
+		break;
+		case 2 :
+		box.innerHTML = "<p>Second text</p>";
+		break;
+		case 3 :
+		box.innerHTML = "<p>Third text</p>";
+		break;
+		case 4 :
+		box.innerHTML = "<p>Fourth text</p>";
+		break;
+		case 5 :
+		box.innerHTML = "<p>Fifth text</p>";
+		break;
+	}
+}
+```
+
+#### Lazy load images
+
+This is an specification that will help to load the document faster.
+
+### Dependencies
+### Operating ranges
+### Execution flow
+### Test cases
