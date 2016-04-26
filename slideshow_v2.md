@@ -526,6 +526,15 @@ document.addEventListener("DOMContentLoaded", function setImage () {
 ```
 
 ### Dependencies
+![](https://s-media-cache-ak0.pinimg.com/originals/df/58/82/df5882f9656dcc2ae991e02e19bced6c.jpg)
+
+### Operating ranges
+
+- It will work just with specific number of images images and tex descriptions.
+- If one of the images is changed, it is necessary to change his data attribute.
+- The text can't be too big.
+
+### Execution flow
 
 ```
 +-------------+-----------------+-----------------+--------------+----------------+-------------------+
@@ -621,7 +630,7 @@ When the user press one of the **thumbnails in the reel**.
 |             |                 |                 |              |                |                   |
 +-------------+-----------------+-----------------+--------------+----------------+-------------------+
 | It shows                                                                                            |
-| the o^erlay                                                                                         |
+| the overlay                                                                                         |
 | buttons and                                                                                         |
 | reel                                                                                                |
 |     +                                                                             The variable      |
@@ -658,6 +667,5 @@ When the user press one of the **thumbnails in the reel**.
 
 ```
 
-### Operating ranges
-### Execution flow
+
 ### Test cases
