@@ -669,3 +669,11 @@ When the user press one of the **thumbnails in the reel**.
 
 
 ### Test cases
+
+- The buttons and the reel appears in transitions when the mouse is over the main frame image?
+- The images go to the next when the right main button is pressed?
+- The images go to the previous when the left main button is pressed?
+- The text always match with the showed image in the main frame?
+- The image in the main frame match with the one that was selected in the reel of thumbnails?
+- When one of the reel's buttons are pressed, the reel moves to the correct direction?
+- If the mouse isn't over the main frame image, the main buttons and the reel of thumbnails are hiden?
