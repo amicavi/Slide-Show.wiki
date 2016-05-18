@@ -6,33 +6,31 @@ There is a v1 of the slide show that only works with buttons and changing the di
 Complete a slideshow project with specific requirements to practice and learn more.
 
 ##Background
-Previously we made a [version1](https://github.com/amicavi/Slide-Show) that only have a frame with images and two button and the movements were controlled with the display property
+Previously we made a [version1](https://github.com/amicavi/Slide-Show) that only have a frame with images and two buttons, the movements were controlled with the display property and it hadn't special effects.
 
 ##Constrains
 
 - The buttons.
-	- Needs to be hidden and make transitions effect.
-	- They display when the mouse is over the image.
+	- Needs to be hidden and make transitions effect when the mouse is over the 	  image.
 	- They will show at the sides and over of the images.
 - The reel of images.
 	- Needs to be hidden and make transitions effect.
 	- It'll have its own buttons.
-	- When the user press one of the images, the main image needs to change to be the same as the image selected.
+	- When the user press one of the images, the main image needs to change to be 	  the same as the image selected.
 	- It should look as an infinite carousel
 - The descriptional text box.
-	- Each image must have its own description, and the text needs to change to coincide with the one that is in the main display.
+	- Each image must have its own description, and the text needs to change to 	  coincide with the one that is in the main display.
 
 ##Hypothesis
-If I develop a slideshow with this specifications, I will learn to modularize a simple project in more even more simple ones, also I will practice to understand more the way that javascript works.
+If I develop a slideshow with this specifications, I will learn more about how to modularize a problem, also I will practice to understand more the way that javascript works.
 
 ##Solution proposal
 We can divide the project in the following modules to discover the things that I need to learn or solve:
 
-#### Modules breakdown.
+#### Modules breakdown to discover the solution.
 
-###### 1. In the image area
+###### 1. The image area
 
-* How to superimpose allow the button over the images
 * How to do the slide effects?
 
 ```
@@ -46,6 +44,7 @@ We can divide the project in the following modules to discover the things that I
 ###### 2. In the buttons
 
 * How to dissapear and appear the buttons when the mouse is over?
+ 	- How to superimpose the buttons over the images?
 	- How to make a transition effect?
 	- What div do I need to select to apply the transition?
 * How to control the images with the buttons?
@@ -95,6 +94,10 @@ We can divide the project in the following modules to discover the things that I
 
 #### Assembly proposed
 
+About the **The image area**
+We can control it moving its position letting all the images in a div container.
+
+About the **buttons and thumbnails actions when the mouse is over**
 By using transition styles property and overflow hidden in the containers, we can hide the buttons and the thumbnails to show them when the user pass the mouse over the image of the slide show, and just let visible the main frame and the text box.
 
 The buttons will go from the sides into the center and the reel of thumbnails will go from down to up, being overlay of the image.
@@ -135,6 +138,11 @@ The buttons will go from the sides into the center and the reel of thumbnails wi
          +-------------------------------------+                   
 ```
 
+About the **Overlaying objects**: We can use the z-index and control theirs positions.
+
+About the **Reel of thumbnails**: Controling their left position and applying transitions we can make the effect to look like an infinite carousel, also by using a variable that match the images we can show which is pressed.
+
+About the **Text description for each image**: by using a variable (the same that we use in the reel) that match the image with the text we can show the right one.
 
 ### Theory of Operation
 
@@ -225,7 +233,7 @@ In this version the user have 4 options to make some action in the slideshow (al
 It shows the main frame image container and the text box.
 
 #### Transitions on
-When the user pass over the main frame image container it appears with transitions styles the sides buttons and the bottom reel of thumbnails options.
+When the user pass the mouse over the frame image container it appears (with transitions styles) the sides buttons and the bottom reel of thumbnails options.
 
 #### Options after user actions
 - ###### if the user press one of the buttons
@@ -235,14 +243,14 @@ This affect the rigth position of the main container and change the number of th
 This change the number of the counter variable that also indicates the text and the image that must be displayed.
 
 #### Transitions off
-When the user remove the mouse to don't be over the image the buttons and the reel of thumbnails make a transition style to be hidden
+When the user remove the mouse to don't be over the image the buttons and the reel of thumbnails will make a transition style to be hidden.
 
 ## Technical spec
 
 ### Modules breakdown
 
 #### Main frame
-There will be a list of items that contains images, all with `display: inline` and `float: left` properties to set them one beside the other:
+There will be a list of items (`li`) that contains images, all with `display: inline` and `float: left` properties to set them one beside the other in horizontal way:
 
 ```
 +-------------------------------+
@@ -258,7 +266,7 @@ There will be a list of items that contains images, all with `display: inline` a
 +-------------------------------+
 ```
 
-To just see one of the images a `ul` tag container for the `li` tags will set the dimensions that will be the same of the images (because we'll use all the images with the same dimensions) and also will `hide the overflow`.
+To only see one of the images, One `div` container of all the list items (including the `ul` tag) will set the dimensions of the frame, that will be the same of one independent image (because we'll use all the images with the same dimensions) and also will `hide the overflow` to avoid to show more than one (as the effect of an old movie reel, one frame at the time)
 
 ```
 +-----------------------------------+
@@ -276,83 +284,84 @@ To just see one of the images a `ul` tag container for the `li` tags will set th
 ```
 
 #### Main buttons
-To make the slideshow works witht he buttons one we press one of the buttons it will affect the `position: right` of the images container and it will move dependind of the position that already have.
+When we press one of the buttons (right or left) it will affect the `position: right` of the `ul` container, that contains all the images, and it will move dependind of the position that already have.
 
 First it will get all the images as an array and set the variable that will control the position of the images like the following example:
 
 ```
-var imageContainer = document.getElementsByTagName("ul");
-var contolPosition = 0;
+VAR container = get the ul tag that contains the main images;
+var position = we start with 0 because is the current position;
 ```
-- ###### for the right button:
-It will read if the container can move to the right if there still images (the following example is with 400px width images), if is not images it will reset to the first one:
+
+- ###### When the user press the right button:
+It will read if the container can move to the right if there still images (the following example is with 400px width images so the extreme right position is 1200), if is not images it will reset to the first one that is 0 position:
 
 ```
-function addRigthPos() {
-	if(contolPosition >= 0 && contolPosition <= 1200){
-		contolPosition = contolPosition + 400;
-    	imageContainer[0].style.right= contolPosition + "px";
-	} else {
-		contolPosition = 0;
-		imageContainer[0].style.right= contolPosition + "px";
-	}
-}
+FUNCTION rightButton
+	IF position is >= 0 and <= 1200 
+		add 400 to the position variable
+    	set THIS value to the ul tag container
+	ELSE 
+		reset the position of the variable to = 0
+		set THIS value to the ul tag container
 ```
+
 - ###### for the left button:
-It will read if the container can move to the left if there still images (the following example is with 400px width images), if is not images it will reset to the last one:
+It will read if the container can move to the left if there still images (the following example is with 400px width images, so the extreme left position is 1600), if is not images it will reset to the extreme left position:
 
 ```
-function subtractRigthPos() {
-	if (contolPosition >= 400 && contolPosition <= 1600){
-		contolPosition = contolPosition - 400;
-    	imageContainer[0].style.right= contolPosition + "px";
-	} else {
-		contolPosition = 1600;
-    	imageContainer[0].style.right= contolPosition + "px";
-	}
-}
+function leftButton() {
+	IF position is >= 400 and <= 1600
+		substract 400 to the position variable;
+    	set THIS value to the ul tag container
+	ELSE
+		Reset the position variable to the extreme left = 1600;
+    	set THIS value to the ul tag container
 ```
+
 #### Overlay
-To make the overlay effect for the buttons and the reel of thumbnails, buth will have the style properties:
+To make the overlay effect for the buttons and the reel of thumbnails, we will use the style properties:
 
 ```
-    z-index:2;
+    z-index: 2;
     position: relative;
 ```
 
-Also their div container and the images must have the `position: relative;` property. We can set the positions witht he `left` and `right` position.
+Also their `ul` container and the `li` images must have the `position: relative;` property, and we'll set the positions of the elements with the `left` and `right` position.
 
 #### Transitions
-For the right and the left buttons they will have setting style transitions as the below example (the left positions are just examples):
+For right and left buttons we'll set the style transitions for each one and with theirs CSS browser prefixes.
 
 
 ```
   #left-button {
-      position: relative;
-      left: 183px;
+      POSITION: RELATIVE;
+      LEFT: the pixels that we need to move;
 
       transition: all .2s ease;
-      -moz-transition: all .2s ease-in;
-      -webkit-transition: all .2s ease-in;
-      -o-transition: all .2s ease-in;
-      -ms-transition: all .2s ease-in;
+      -PREFIX-: all .2s ease;
   }
 
   #right-button {
-      position: relative;
-      left: 176px;
+      POSITION: RELATIVE;
+      LEFT: the pixels that we need to move;
 
       transition: all .2s ease;
-      -moz-transition: all .2s ease-in;
-      -webkit-transition: all .2s ease-in;
-      -o-transition: all .2s ease-in;
-      -ms-transition: all .2s ease-in;
+      -PREFIX-: all .2s ease;
+  }
   }
 ```
 
-For the reel of thumbnails, it will have a similar style configuration, but in this case we'll affect the `position: top;` instead of left.
+For the reel of thumbnails, it will have a similar style configuration, but in this case we'll affect the `top position` instead of left.
 
-Now, to make all the element move we need to select themain frame image to apply the `hover` effect and we'll select they sibling with a specific class like the example below:
+Now, to make all the element move we need to select the `div` container of the `ul` tag with the images and apply the `hover` effect we'll select they sibling with a specific class like the example below:
+
+
+```
+#divContainer ~ buttons and reel siblengs:hover {
+	make the transitions
+}
+```
 
 ```
  #mainFrame ~ .control-options
@@ -405,7 +414,7 @@ document.addEventListener("DOMContentLoaded", function () {
 * And finally we get the values and convert them to numbers (we need one variable for each image because it will have differents positions)
 
 ```
-	firstInter   = parseInt(firstLeft.split('px')[0]);
+	firstInter  = parseInt(firstLeft.split('px')[0]);
 	secondInter = parseInt(secondLeft.split('px')[0]);
 	thirdInter  = parseInt(thirdLeft.split('px')[0]);
 	fourthInter = parseInt(fourthLeft.split('px')[0]);
