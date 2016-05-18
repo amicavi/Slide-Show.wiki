@@ -329,59 +329,80 @@ To make the overlay effect for the buttons and the reel of thumbnails, we will u
 
 Also their `ul` container and the `li` images must have the `position: relative;` property, and we'll set the positions of the elements with the `left` and `right` position.
 
+For the container, we'll use the `flex` property of display, and we'll `hide` the `overflow` letting to the container as the frame control, in which we'll apply the transition effect.
+
 #### Transitions
-For right and left buttons we'll set the style transitions for each one and with theirs CSS browser prefixes.
+To make the transitions we'll select the container as the element in which we'll apply the `hover` selector and we'll affect the `left` postion of the buttons and the `top` position of the reel, also we will use the `transition` effect to make the movement effect, with the speed curve as `linear` to have the same speed from start to end, also we'll apply 2 seconds as the timing for this effect, and last but not less important, we'll use the prefixes to make them work in all the browsers.
+
+We can see an example below:
 
 
 ```
-  #left-button {
-      POSITION: RELATIVE;
+ #container:hover > #Onebutton {
       LEFT: the pixels that we need to move;
-
-      transition: all .2s ease;
-      -PREFIX-: all .2s ease;
-  }
-
-  #right-button {
-      POSITION: RELATIVE;
-      LEFT: the pixels that we need to move;
-
-      transition: all .2s ease;
-      -PREFIX-: all .2s ease;
-  }
+      transition: left .2s linear;
+      -PREFIX-: left .2s linear;
   }
 ```
 
-For the reel of thumbnails, it will have a similar style configuration, but in this case we'll affect the `top position` instead of left.
-
-Now, to make all the element move we need to select the `div` container of the `ul` tag with the images and apply the `hover` effect we'll select they sibling with a specific class like the example below:
-
-
 ```
-#divContainer ~ buttons and reel siblengs:hover {
-	make the transitions
+#container:hover > #reelContainer {
+	TOP: the pixels that we need to move;
+    transition: top .2s linear;
+    -PREFIX-: top .2s linear;
 }
 ```
 
-```
- #mainFrame ~ .control-options
-```
-The before selector means that it will aply the style properties to All `.control-options` `class` elements that are siblings of a `#mainFrame` `id` element.
+We use `>` as a selector that indicates that we want to affect the child of the div container.
+
 
 #### Reel of thumbnails
-To make possible the reel of images movement, we'll have a div with divs inside, that will contain the thumbnails. 
+To make possible the reel of images movement, we'll have a div with divs inside, that will contain the thumbnails, and also 2 buttons for each side. 
 
 ```
-  <div id='image_container'>
-      <div id='image_one' class='images'><img src="image1.gif"></div>
-      <div id='image_two' class='images'><img src="image2.gif"></div>
-      <div id='image_three' class='images'><img src="image3.gif"></div>
-      <div id='image_four' class='images'><img src="image4.gif"></div>
-      <div id='image_five' class='images'><img src="image5.gif"></div>
-  </div>
+DIV container
+     DIV IMG
+     DIV IMG
+     DIV IMG
+     DIV IMG
+/DIV
 ```
 
-And to make them move like an infinite carousel:
+```
+<--+
++---------+
+| +-----+ |
+| |     | |
+| |     | |
+| +-----+ |
+| +-----+ |
+| |     | |
+| |     | |
+| +-----+ |
+| +-----+ |
+| |     | |
+| |     | |
+| +-----+ |
+| +-----+ |
+| |     | |
+| |     | |
+| +-----+ |
++---------+
++-->
+```
+
+And we'll use `display: inline-blick` and `position: relative` to make them look like a reel
+
+```
+     +---------------------------------+
+     | +-----+ +-----+ +-----+ +-----+ |
+     | |     | |     | |     | |     | |
+<--+ | |     | |     | |     | |     | | +-->
+     | +-----+ +-----+ +-----+ +-----+ |
+     +---------------------------------+
+```
+
+To move the movement as an infinite carousel:
 
 ** 1. First we'll set the left position and get the value to convert it to a number, like the following example: **
 
@@ -389,54 +410,46 @@ And to make them move like an infinite carousel:
 * After the DOM is loaded, we set the left position.
 
 ```
-document.addEventListener("DOMContentLoaded", function () {
-	document.getElementById('image_one').style.left   = '0px';
-	document.getElementById('image_two').style.left   = '0px';
-	document.getElementById('image_three').style.left = '0px';
-	document.getElementById('image_four').style.left  = '0px';
-	document.getElementById('image_five').style.left  = '0px';
-  });
+EVENT listener when the DOM content is load and active a FUNCTION
+	get the firt image and set the left position = 0
+	get the second image and set the left position = 0
+	get the third image and set the left position = 0
+	get the fourth image and set the left position = 0
 ```
 
 * After, we set the variables for each image and get their values:
 
 ```
-	var firstLeft, secondLeft, thirdLeft, fourthLeft, fifthLeft;
-	var firstInter, secondInter, thirdInter, fourthInter, fifthInter;
-	
-	firstLeft  = document.getElementById('image_one').style.left;
-	secondLeft = document.getElementById('image_two').style.left;
-	thirdLeft  = document.getElementById('image_three').style.left;
-	fourthLeft = document.getElementById('image_four').style.left;
-	fifthLeft  = document.getElementById('image_five').style.left;
+	VAR firstImage  = get its left position value;
+	VAR SecondImage = get its left position value;
+	VAR thirdImage  = get its left position value;
+	VAR thirdImage  = get its left position value;
 ```
 
 * And finally we get the values and convert them to numbers (we need one variable for each image because it will have differents positions)
 
 ```
-	firstInter  = parseInt(firstLeft.split('px')[0]);
-	secondInter = parseInt(secondLeft.split('px')[0]);
-	thirdInter  = parseInt(thirdLeft.split('px')[0]);
-	fourthInter = parseInt(fourthLeft.split('px')[0]);
-	fifthInter  = parseInt(fifthLeft.split('px')[0]);
+	firstNumber  = get the number value of the firstImage VAR;
+	secondNumber = get the number value of the firstImage VAR;
+	thirdNumber  = get the number value of the firstImage VAR;
+	fourthNumber = get the number value of the firstImage VAR;
 ```
 
-** 2. Once we have the values for each image, when the user press one of the reel buttons it will change this values, reading first the actual value and then setting again, like the examples below that just apply to one image (note: if the image is at the beggining it will set the last value for the specific image, taking into consideration that the with of the images is 204px): **
+** 2. Once we have the values for each image, when the user press one of the reel buttons it will change this values, reading first the actual value and then setting again, like the examples below that just apply to one image using the left button **
 
 ```
-	if (firstInter == 0) {
-		firstLeft = 816 + 'px';
-		setFirstLeft(firstLeft);
-	}else if(firstInter > 0){
-		firstLeft = (firstInter - 204) + 'px';
-		setFirstLeft(firstLeft);
+	IF firstNumber is == than 0
+		firstNumber = the extreme right value position;
+		apply THIS value to the left style of the firstImage
+	ELSE
+		substract the width value to the firstNumber VAR
+		apply THIS value to the left style of the firstImage
 	};
-	
-	function setFirstLeft (position) {
-		document.getElementById('image_one').style.left = position;
-		console.log('set first position');
-	}
 ```
+
+(Note: in the right button instead of substract we'll add the width value to the left property of each element)
+Example of the width and movement to the extreme roght:
+
 ```
               - 240px     - 240px     - 240px     - 240px
 
@@ -454,18 +467,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
 ```
 
-** 3. And finally to make the desire effect, we will apply a transition style property:
+** 3. And finally to make the desire effect, we'ill apply the transition effect with 3 seconds as duration and the linear effect, also with the corresponding prefixes, like the example below:**
 
 ```
-.images {
-	left: 0px;
-	transition: left .3s ease;
-    -moz-transition: left .3s ease-in;
-    -webkit-transition: left .3s ease-in;
-    -o-transition: left .3s ease-in;
-    -ms-transition: left .3s ease-in;
+reelImages {
+	LEFT: 0px;
+	-PREFIX-: left .3s linear;
 }
 ```
+(we use 0px as the value for the left position because we already are changing this values from javascript)
+
+Now to make them match with the main image when the user press one of them, we'll asing one indexNumber data attribute, and we'll read this with a switch contitional:
+
+
 
 #### Text box
 To get the match between the display image and his text description, we set a variable that knows the image that is in the specific position and depending on this it will change the text.
