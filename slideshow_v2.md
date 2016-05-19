@@ -477,75 +477,74 @@ reelImages {
 ```
 (we use 0px as the value for the left position because we already are changing this values from javascript)
 
-Now to make them match with the main image when the user press one of them, we'll asing one indexNumber data attribute, and we'll read this with a switch contitional:
+**Now to make them match with the main image when the user press one of them**
+we'll set an independent funtion for each thumbnail, that will indicate to the <ul> container its left position knowing the specific position for each match.
 
+```
+FUNCTION moveTheRightPosition
+ get the ul container
+ apply the left position style
+```
 
 
 #### Text box
-To get the match between the display image and his text description, we set a variable that knows the image that is in the specific position and depending on this it will change the text.
+To get the match between the display image and his text description, we can know which image is being showing just with the value of the right position of the container, because we control the container with that. So we just need to know what is that value.
 
-First we have the variable, that will add one number or substract dependind on the activated buttons (for the reel it will set the number depending on the right position in his container):
-
-```
-var counter = 1;
-console.log(counter);
-```
-
-And then depending os the number of the variable it will change the text:
+First we need to wait until the DOM is charged, then just read it and finnaly apply it with a swich statement.
 
 ```
-function changeText (number) {
-	switch(number){
+EVENT content DOM load
+	call function that read the right position of the container
+	
+Function rightPosition
+	get the ul container and read its right position
+```
+
+As we know the switch statement can receive "strings" as expresions, so we don't need to transform the right position value into a integral.
+Also we made a independent function to call it every time that the main images of the slide show are change.
+
+The following is an example about how we'll apply the text to match.
+
+```
+FUNCTION changeText (leftPosition)
+	SWITCH(leftPosition)
 		case 1 :
-		box.innerHTML = "<p>First text</p>";
-		break;
+		get the box = first text
+		BREAK;
 		case 2 :
-		box.innerHTML = "<p>Second text</p>";
-		break;
+		get the box = second text
+		BREAK;
 		case 3 :
-		box.innerHTML = "<p>Third text</p>";
-		break;
+		get the box = third text
+		BREAK;
 		case 4 :
-		box.innerHTML = "<p>Fourth text</p>";
-		break;
-		case 5 :
-		box.innerHTML = "<p>Fifth text</p>";
-		break;
-	}
-}
+		get the box = fourth text
+		BREAK;
 ```
 
 #### Lazy load images
 
-This is an specification that will help to load the document faster.
-we'll load the images after the document is loaded, and for that we'll use `<img>` tags with `data atributes`, indicating the src of each image.
+This is an specification that will help to load the document faster, so first we'll use `data atributes` to indicate the src of each image.
 
 ```
-	<img data-src="marvel-heroes/marvel.jpg" alt="">
-	<img data-src="marvel-heroes/avengers.jpg" alt="">
-	<img data-src="marvel-heroes/Deadpool.jpg" alt="">
-	<img data-src="marvel-heroes/ironman.jpg" alt="">
-	<img data-src="marvel-heroes/thor.jpeg" alt="">
+	<img data-src="source" alt="">
+	<img data-src="source" alt="">
+	<img data-src="source" alt="">
+	<img data-src="source" alt="">
 ```
 
-Affter that, we will set an `event listener` that will action the `function loop` that will apply the `img src`.
+Then, we will set an `event listener` that will action the `function loop` that will apply the `img src` to each one.
 
 ```
-document.addEventListener("DOMContentLoaded", function setImage () {
-		var i = 0;
-		var image = document.getElementsByTagName("img");
+EVENT listen when the content is loaded
+	VAR counter starts in = 0
+	VAR to get each image of this block
 	
-		function myLoop(){                 
-		    var imageSrc = image[i].dataset.src;
-		    image[i].src = imageSrc;
-		    i++;                     
-		    if (i < image.length) {   
-		      myLoop();             			    
-		    }                       		
-		}
-		
-		myLoop(); 
-}
+	FUNCTION that works as a loop
+		get one of the images and apply the DATASET SRC 
+		add one to the counter variable
+			IF the counter is < than his LENGHT
+				make this function again
 ```
 
 ### Dependencies
@@ -553,9 +552,10 @@ document.addEventListener("DOMContentLoaded", function setImage () {
 
 ### Operating ranges
 
-- It will work just with specific number of images images and tex descriptions.
+- It will work just with specific number of images and text descriptions.
 - If one of the images is changed, it is necessary to change his data attribute.
 - The text can't be too big.
+- All the images needs to have the same dimentions
 
 ### Execution flow
 
