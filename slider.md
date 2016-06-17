@@ -212,7 +212,6 @@ We have 3 components in here:
 ## Operating ranges
 - Both, the viewport and the individual boxes needs to have the same measures.
 - To change the measures of the viewport you must chage the dimensions of the individual boxes and the div container.
-- 
 
 ## Execution flow
 
