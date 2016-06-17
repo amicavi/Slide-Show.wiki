@@ -20,6 +20,17 @@ Previously we made a [version1](https://github.com/amicavi/Slide-Show) that only
 	- It should look as an infinite carousel
 - The descriptional text box.
 	- Each image must have its own description, and the text needs to change to 	  coincide with the one that is in the main display.
+	
+## Assumptions
+- All the images will have the same measures.
+- It'll be just 7 images.
+- It won't need to add more images.
+- The topic will be about marvel heroes.
+- The dimensions for the main images will be 720 x 300 
+- The thumbnails will have the dimensions: 144 x 60
+- The size of the content will occupy the viewport
+- The background design for the slideshow will be oxford solid color #393d42
+
 
 ##Hypothesis
 If I develop a slideshow with this specifications, I will learn more about how to modularize a problem, also I will practice to understand more the way that javascript works.
@@ -244,8 +255,6 @@ This change the number of the counter variable that also indicates the text and 
 
 #### Transitions off
 When the user remove the mouse to don't be over the image the buttons and the reel of thumbnails will make a transition style to be hidden.
-
-## Technical spec
 
 ### Modules breakdown
 
@@ -546,6 +555,28 @@ EVENT listen when the content is loaded
 			IF the counter is < than his LENGHT
 				make this function again
 ```
+
+
+
+## Technical spec
+
+
+
+XXXXXXXXX
+
+XXXXXXXXX
+
+XXXXXXXXX
+
+XXXXXXXXX
+
+XXXXXXXXX
+
+XXXXXXXXX
+
+XXXXXXXXX
+
+
 
 ### Dependencies
 ![](https://s-media-cache-ak0.pinimg.com/originals/df/58/82/df5882f9656dcc2ae991e02e19bced6c.jpg)
