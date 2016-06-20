@@ -264,41 +264,53 @@ We have 3 components in here:
 
 ```
 +---------------------------+---------------------------+--------------------------+
-|           Model           |           View            |        Controller        |
-|          (script)         |           (DOM)           |          (User)          |
+|          Model            |          View             |       Controller         |
+|         (script)          |          (DOM)            |         (User)           |
 +----------------------------------------------------------------------------------+
 |                           |                           |                          |
-|                           |     The DOM is loaded     |                          |
-|                           |        and showed.        |                          |
-|   Get the li elements <-----------------+             |                          |
+|                           |    The DOM is loaded      |                          |
+|                           |       and showed.         |                          |
+|                           |            +----------------> Get the li elements    |
+| Store the li elements     |                           |            +             |
+|   as a ^ariable with  <--------------------------------------------+             |
+|    an array object        |                           |                          |
+|           +               |                           |  Get the first item in   |
+|           +--------------------------------------------> the array and read its  |
+|                           |                           |  width                   |
+|   Store the width in      |                           |            +             |
+|   a ^ariable with an <---------------------------------------------+             |
+|    inter as a ^alue       |                           |                          |
 |           +               |                           |                          |
-|           |               |                           |                          |
-|           v               |                           |                          |
-| Read the width of each one|                           |                          |
-|           +               |                           |                          |
-|           |               |                           |                          |
-|           v               |                           |                          |
-|  Multiply the width for   |                           |                          |
-|     (li.length - 1)       |                           |                          |
-|           +               |                           |                          |
-|           |               |                           |                          |
-|           v               |                           |                          |
-| Stores the value obtained |                           |                          |
+|           +--------------------------------------------> Require the array and   |
+|                           |                           |        the width         |
+|                           |                           |            +             |
+|                           |                           |            |             |
+|                           |                           |            v             |
+|                           |                           |  Multiply the width for  |
+|                           |                           |     (li.length + 1)      |
+|  Stores the result as     |                           |            +             |
+|     a ^ariable with   <--------------------------------------------+             |
+|     an inter ^alue        |                           |                          |
+|            +              |                           |   Set this ^alue as a    |
+|            +--------------------------------------------> limit for the mo^ement |
+|                           |                           |   of the slide           |
+|                           |                           |            +             |
+|     Stores this limit <--------------------------------------------+             |
 |                           |                           |                          |
 +---------------------------+------------------------------------------------------+
 |               W A I T I N G    F O R    U S E R'S    A|C T I O N S               |
 +---------------------------+------------------------------------------------------+
-|                           |                           |                          |
-|                           |                           |   The user press one of  |
-|                           |                           |        the buttons       |
-|  Read if there are more <-------------------------------------------+            |
-|       images to go        |                           |                          |
+|                           |    The user press one of  |                          |
+|                           |         the buttons       |   Require the limit and  |
+|                           |              +--------------> number of pixels to    |
+|                           |                           |   move the container     |
+| It gives the stored data  |                           |             +            |
+| that is required      <---------------------------------------------+            |
 |           +               |                           |                          |
-|           |               |                           |                          |
-|           v               |                           |                          |
-| Change the right position |                           |                          |
-| of the image's container  |                           |                          |
-|           +----------------> Display the new image    |                          |
+|           +-------------------------------------------->Change the right position|
+|                           |                           | of the image's container |
+|                           |                           |             +            |
+|                           |  Display the new image <----------------+            |
 |                           |                           |                          |
 +---------------------------+---------------------------+--------------------------+
 ```
