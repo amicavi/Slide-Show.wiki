@@ -91,12 +91,11 @@ When the user removes the mouse from the container, the buttons make a transitio
 
 ## Technical spec
 
-
-
-#### Modules breakdown to discover the solution.
+#### Modules breakdown to desribe the solution.
 
 ###### Elements
-By wrapping the buttons in divs, we can control them easily hteir position.
+By wrapping the buttons in divs, we can control them easily their position:
+
 
 ```
 <div><button></button><div>
@@ -141,6 +140,9 @@ To apply the transition effect when the mouse is over the viewport, we can selec
 }
 ```
 
+We use `>` as a selector that indicates that we want to affect the child of the div container.
+
+
 ###### The transitions
 by changing the position of each buttonContainer with an `transition-property` that also has the `transition-timing-function` as `ease` we can achieve the desired linear movement. Also we need to use the prefixes to be sure that this property will work in all browsers.
 
@@ -157,59 +159,11 @@ by changing the position of each buttonContainer with an `transition-property` t
 We can apply the `transition-duration` as we want.
 
 ###### The hidden effect
-To hidde the buttons when the 
+To hide the buttons when the mouse isn't over, we set the property `overflow: hidden` to the container, and we set the position of the buttons outside this container as their initial position.
 
 
-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+## Dependencies
 
-
-### Modules breakdown
-
-#### Overlay
-To make the overlay effect for the buttons and the reel of thumbnails, we will use the style properties:
-
-```
-    z-index: 2;
-    position: relative;
-```
-
-Also their `ul` container and the `li` images must have the `position: relative;` property, and we'll set the positions of the elements with the `left` and `right` position.
-
-For the container, we'll use the `flex` property of display, and we'll `hide` the `overflow` letting to the container as the frame control, in which we'll apply the transition effect.
-
-#### Transitions
-To make the transitions we'll select the container as the element in which we'll apply the `hover` selector and we'll affect the `left` postion of the buttons and the `top` position of the reel, also we will use the `transition` effect to make the movement effect, with the speed curve as `linear` to have the same speed from start to end, also we'll apply 2 seconds as the timing for this effect, and last but not less important, we'll use the prefixes to make them work in all the browsers.
-
-We can see an example below:
-
-
-```
- #container:hover > #Onebutton {
-      LEFT: the pixels that we need to move;
-      transition: left .2s linear;
-      -PREFIX-: left .2s linear;
-  }
-```
-
-```
-#container:hover > #reelContainer {
-	TOP: the pixels that we need to move;
-    transition: top .2s linear;
-    -PREFIX-: top .2s linear;
-}
-```
-
-We use `>` as a selector that indicates that we want to affect the child of the div container.
-
-
-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-
-### Dependencies
-![](https://s-media-cache-ak0.pinimg.com/originals/df/58/82/df5882f9656dcc2ae991e02e19bced6c.jpg)
 
 ### Operating ranges
 
