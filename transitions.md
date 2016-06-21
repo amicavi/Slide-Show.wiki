@@ -166,20 +166,12 @@ To hide the buttons when the mouse isn't over, we set the property `overflow: hi
 
 
 ### Operating ranges
-
-- It will work just with specific number of images and text descriptions.
-- If one of the images is changed, it is necessary to change his data attribute.
-- The text can't be too big.
-- All the images needs to have the same dimentions
+- It will work if the transition property permits, considering the prefixes.
 
 ### Execution flow
 
 ### Test cases
 
-- The buttons and the reel appears in transitions when the mouse is over the main frame image?
-- The images go to the next when the right main button is pressed?
-- The images go to the previous when the left main button is pressed?
-- The text always match with the showed image in the main frame?
-- The image in the main frame match with the one that was selected in the reel of thumbnails?
-- When one of the reel's buttons are pressed, the reel moves to the correct direction?
-- If the mouse isn't over the main frame image, the main buttons and the reel of thumbnails are hiden?
+- The buttons appears from outside to inside when the mouse is over the viewport?
+- If the mouse isn't over the viewport, the buttons are hidden?
+- The buttons only move in horizontal way with the transitions?
