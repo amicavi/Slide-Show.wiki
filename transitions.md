@@ -17,23 +17,16 @@ How to hide the buttons of a slider using transitions?
 - The buttons can't have effects when they are pressed.
 
 ##Hypothesis
-By changing the horizontal position to the buttons with transition style properties, and we can apply this property to their container, which in turn give this element overflow:hidden style.
+By changing the horizontal position to the buttons with transition style properties, applying this to their container, which in turn has the overflow property as hidden, we can show the buttons only when the mouse is over their container.
 
 ##Solution proposal
-We can divide the project in the following modules to discover the things that I need to solve:
-
-#### Modules breakdown to discover the solution.
-
-###### Elements
-
-##### 
+We can divide the project in the following modules to describe the things that I we to solve:
 
 ###### 1. Transitions
 
 * How to dissapear and appear the buttons when the mouse is over?
  	- How to superimpose the buttons over the images?
 	- How to make a transition effect?
-	- What div do I need to select to apply the transition?
 
 ```
           +--------+      +--------+
@@ -45,102 +38,132 @@ We can divide the project in the following modules to discover the things that I
           |        |      |        |
           +--------+      +--------+   
 ```
-About the **Overlaying objects**: We can use the z-index and control theirs positions.
+**Superimposing the buttons**: We can achieve this using the position property as `relative` in the buttons and the elements that are behind these.
 
+**Transition effect**: setting the `transition` property to a container of both buttons when the mouse is over this one.
 
-### Theory of Operation
+## Theory of Operation
 
-In this version the user have 4 options to make some action in the slideshow (also one of this option have anoter 2 option within) and while the user do not click something the slide show will work alone.
+We have only 2 states: 
+1. When the mouse is over - the buttons are showed.
+2. When the mouse isn't over - the buttons aren't showed.
 
 ```
-                  +--------------------+
-                  |  Get images in an  |
-                  |  array, give them  |
-                  |  a counter number  |
-                  |  into a variable   |
-                  +---------+----------+
-                            |
-                  +---------v----------+
-                  |  The user pass the |
-                  |     mouse over     |
-                  +---------+----------+
-                            |
-                  +---------v----------+
-                  | Appears the control|
-                  | arrows and the reel|
-                  |   of small images  |
-                  +----+-----------+---+
-                       |           |    
-       +---------------v---+   +---v---------------+
-       | buttons control   |   |   Reel of images  |
-       +--+-------+--------+   +------+---------+--+
-          |       |                   |----+    |
- +--------v-+  +--v-------+   +-------v--+ | +--v-------+
- | the user |  | the user |   | the user | | | the user |
- |  press   |  |  press   |   |  select  | | |   press  |
- |  left    |  |  right   |   |  one of  | | |  one of  |
- |  button  |  |  button  |   |    the   | | |    the   |
- +----+-----+  +-----+----+   |  images  | | |  arrows  |
-      |              |        +----+-----+ | |  control |
- +----v-----+  +-----v----+        |       | +-----+----+
- | substract|  |add pixels|   +----v-----+ |       |  
- |  pixels  |  | from the |   | the main | | +-----v----+
- | from the |  |   right  |   |  image   | | | the reel |
- |  right   |  | position |   |  change  | | |  moves   |
- | position |  |  of the  |   |  making  | | | depending|
- |  of the  |  | container|   |   match  | | |  of the  |
- | container|  +-----+----+   | with the | | | selecting|
- +-----+----+        |        |selecting | | |  button  |
-       |             |        |   image  | | +-----+----+       
-       |             |        | using the| |       |
-       |             |        | specific | +-------+ 
-       |             |        |   number | 
-       |             |        |   in a   |          
-       |             |        | variable |
-       |             |        +-----+----+   
-       |             |              |        
-       +-------------+--------------+         
-                     |
-                     +---------+                     
-                               |
-                     +---------v----------+              
-                     |  The number in the |              
-                     |  counter variable  |              
-                     |       change       |                                                
-                     +---------+----------+ 
-                               |
-                   +-----------v------------+
-                   |  The main image at the |     
-                   |  principal frame change|     
-                   +-----------+------------+
-                               |
-                     +---------v----------+              
-                     | The content in the |
-                     |   text box change  |
-                     | matching with the  |
-                     |   number at the    |
-                     |  counter variable  |     
-                     +----------+---------+  
-                                |
-                     +----------v---------+
-                     |  The process start | 
-                     |        again       |
-                     +----------+---------+
-            ^                   |                   ^
-            |                   |                   |
-            +-------------------+-------------------+
++----------------------+
+| The slider is showed | <----+
++-----------+----------+      |
+            |                 |
++-----------v----------+      |
+|                      |      |
+|  When the user pass  |      |
+| the mouse over, each |      |
+|   button is showed.  |      |
+|   (from outside to   |      |
+|     inside of the    |      |
+|       viewport)      |      |
+|                      |      |
++-----------+----------+      |
+            |                 |
++-----------v----------+      |
+| When the user remove |      |
+|  the mouse from the  |      |
+| viewport the buttons |      |
+|  go from inside to   |      |
+|      outside in      |      |
+|      hidden mode     |      |
++-----------+----------+      |
+            |                 |
+            +-----------------+
+
 ``` 
 
 ## Functional specification
 
 #### Initial state
-It shows the main frame image container and the text box.
+It only shows the viewport.
 
 #### Transitions on
-When the user pass the mouse over the frame image container it appears (with transitions styles) the sides buttons and the bottom reel of thumbnails options.
+When the user pass the mouse over the container (that wrap the buttons and the viewport) appears (with transitions styles) the side buttons from outside to inside of the viewport.
 
 #### Transitions off
-When the user remove the mouse to don't be over the image the buttons and the reel of thumbnails will make a transition style to be hidden.
+When the user removes the mouse from the container, the buttons make a transition style effect going from inside to outside of the viewport, to be hidden.
+
+
+## Technical spec
+
+
+
+#### Modules breakdown to discover the solution.
+
+###### Elements
+By wrapping the buttons in divs, we can control them easily hteir position.
+
+```
+<div><button></button><div>
+```
+
+Also we can wrap both buttons and slider in a container to then apply the transitions and hidden effect.
+
+```
+<div id="container">
+   <div class="btnContainer"><button></button><div>
+   <div><img id="slider"><div>
+   <div class="btnContainer"><button></button><div>
+</div>
+```
+
+###### The overlayer
+With the position property as `relative` in all the in question we can make the overlayer effect, also by setting the `display` property as `flex` in the container buttons and the main container we can center the elements all the time.
+
+
+```
+.btnContainer {
+    position: relative;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+}
+```
+
+```
+#container {
+    position: relative;
+    display: flex;
+    overflow: hidden;
+}
+```
+
+###### The selector to apply the hover effect
+To apply the transition effect when the mouse is over the viewport, we can select the main container and apply a hover effect to his buttons sons. 
+
+```
+#container:hover > .btnContainer {
+}
+```
+
+###### The transitions
+by changing the position of each buttonContainer with an `transition-property` that also has the `transition-timing-function` as `ease` we can achieve the desired linear movement. Also we need to use the prefixes to be sure that this property will work in all browsers.
+
+```
+#container:hover > .btnContainer {
+    left: -400px;
+    transition: left .2s ease;
+    -moz-transition: left .2s ease;
+    -webkit-transition: left .2s ease;
+    -o-transition: left .2s ease;
+    -ms-transition: left .2s ease;
+}
+``` 
+We can apply the `transition-duration` as we want.
+
+###### The hidden effect
+To hidde the buttons when the 
+
+
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+
 
 ### Modules breakdown
 
@@ -180,25 +203,10 @@ We can see an example below:
 
 We use `>` as a selector that indicates that we want to affect the child of the div container.
 
-## Technical spec
 
-
-
-XXXXXXXXX
-
-XXXXXXXXX
-
-XXXXXXXXX
-
-XXXXXXXXX
-
-XXXXXXXXX
-
-XXXXXXXXX
-
-XXXXXXXXX
-
-
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 
 ### Dependencies
 ![](https://s-media-cache-ak0.pinimg.com/originals/df/58/82/df5882f9656dcc2ae991e02e19bced6c.jpg)
