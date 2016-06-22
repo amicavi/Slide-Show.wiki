@@ -164,11 +164,53 @@ To hide the buttons when the mouse isn't over, we set the property `overflow: hi
 
 ## Dependencies
 
+```
++-------------+   +-------------------+  +----------------+  +------------------+
+|             |   | Needs the `Holder`|  |                |  |Which in time     |
+| The buttons +---> selector on their +--> Div Container  +-->needs to have     |
+|             |   | parent container  |  |                |  |the transitions   |
++-------------+   | to be activated.  |  +----------------+  |effects apply it  |
+                  |                   |                      |to their buttons  |
+                  +-------------------+                      |sons              |
+                                                             +------------------+                                                          
+```
 
 ### Operating ranges
 - It will work if the transition property permits, considering the prefixes.
 
 ### Execution flow
+
+```
++-----------------------------+-------------------------------+
+|             DOM             |              UI               |
++-------------------------------------------------------------+
+|                             |                               |
+|  The DOM is loaded          |                               |
+|          +                  |                               |
+|          |                  |  The user pass the mouse      |
+|          +-------------------> over the slider viewport     |
+|                             |             +                 |
+|                             |             |                 |
+| The buttons active their    |             |                 |
+| transitions style and make  |             |                 |
+| a movement to be showed    <--------------+                 |
+| from outside to the inside  |                               |
+| of the slider viewport      |                               |
+|            +                |                               |
+|            |                |  The user remove the mouse    |
+|            +-----------------> from the slider viewport     |
+|                             |              +                |
+|                             |              |                |
+|                             |              |                |
+| The buttons go out from the |              |                |
+| slider viewport making a   <---------------+                |
+| transition from inside to   |                               |
+| outside.                    |                               |
+|                             |                               |
+|                             |                               |
+|                             |                               |
++-----------------------------+-------------------------------+
+```
 
 ### Test cases
 
