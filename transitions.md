@@ -111,6 +111,17 @@ Also we can wrap both buttons and slider in a container to then apply the transi
 </div>
 ```
 
+And because we are using buttons but we don't want the default effect, we remove this with some style:
+
+```
+button, button:focus, button:hover, button:active {
+   outline: none;
+   border: none;
+   box-shadow: none;
+   background: none;
+}
+```
+
 ###### The overlayer
 With the position property as `relative` in all the in question we can make the overlayer effect, also by setting the `display` property as `flex` in the container buttons and the main container we can center the elements all the time.
 
@@ -118,7 +129,6 @@ With the position property as `relative` in all the in question we can make the 
 ```
 .btnContainer {
     position: relative;
-    justify-content: center;
     align-items: center;
     display: flex;
 }
