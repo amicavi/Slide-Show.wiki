@@ -1,6 +1,6 @@
 # Buttons
 
-To practice Javascript I have been doing a Slideshow project and I achieved one that work with 2 buttons and changing the display property, but now it's time to make one more complex, that has the possibility to add images and use transition properties. 
+To practice Javascript I have been doing a Slideshow project and I achieved one that work with 2 buttons and changing the display property, but now it's time to make one more complex havving the possibility to add images and use transition properties. 
 
 ## Background
 Previously we made a [version1](https://github.com/amicavi/Slide-Show) and the buttons worked changing the display property selecting the items in an array.
@@ -48,13 +48,13 @@ But if we press the button that is in the left, it will substract pixels to the 
 +------+------+------+------+------+------+
 ```
 
-To know when the container can't go further to one side because there aren't more images, we can use a script code that first get the width of one of the images, and then it multiply by the total of images that we have least one, and by using a conditional, we can tell to the cointainer that it's at the end of possible adding pixels to the right position, it will reset to go to the opposite end side. 
+To know when the container can't go further to one side because there aren't more images, we can use a script code that first get the width of one of the images, and then it multiply by the total of images that we have least one, this will show the last image in the reel. And by using a conditional, we can tell to the cointainer that it's at the end of possible adding or sustracting pixels to the right position, so it will reset to go to the opposite end side. 
 
 ## Theory of Operation
 
-Since the page is loaded, one `function` will read the width of the individual boxes and it will multiply by the number of images that it has, to know what is the extreme right position that we can add to be in the last image in the container.
+Since the page is loaded, one `function` will read the width of the individual boxes and it will multiply by the number of images that it has least one, to know what is the extreme right position that we can add to be in the last image in the container.
 
-Then we add event listeners to the buttons to know when these are pressed and activate one of the specific functions.
+Then an event listeners tell us when one of the buttons are pressed and activate one of the corresponding function.
 
 ```
                     +------------+
@@ -115,14 +115,14 @@ Then we add event listeners to the buttons to know when these are pressed and ac
 ## Functional specification
 
 ##### the Images
-First we get all the images contained in `li` elements that are established with a specific equal width with style.
+First we get all the images contained in `li` elements.
 
 ##### Controling the rigth position
-Depending of which of the buttons are pressed we control the position of the image's container to push them side by side. 
+Through a **Pub/Sub Pattern** the buttons publish when the click occurs, and the images container subscribes for this.
 
-To know how many pixels are to move one step we set a variable that gets the _`width`_ of one image.
+To know how many pixels are to move one step, a variable gets the _`width`_ of one image container.
 
-if the **rigth button** is pressed: we shoot an event that activate a funtion to add the value of the variable _`width`_ to the rigth position of the container, making the movement of this to the left.
+If the **rigth button** is pressed: we add the value of the variable _`width`_ to the rigth position of the container, making the movement of this to the left.
 
 ```
  viewport
@@ -133,7 +133,7 @@ if the **rigth button** is pressed: we shoot an event that activate a funtion to
 +------+------+------+------+------+------+
 ```
 
-if the **left button** is pressed: we shoot an event that activate a funtion to substract the value of the variable _`width`_ to the rigth position of the container, making the movement of this to the rigth.
+If the **left button** is pressed: we substract the value of the variable _`width`_ to the rigth position of the container, making the movement of this to the rigth.
 
 ```
                                    viewport
@@ -145,7 +145,7 @@ if the **left button** is pressed: we shoot an event that activate a funtion to 
 ```
 
 ##### Knowing the position of the last image 
-To know how much we can go to the right until the last image is showed, first we need to know how many pixels we can add to the right position of the container, and we'll obtain this value getting the widht of one of the images (that it suppose to be the same in all the images) and multiply by the total least one.
+By getting the width of one of the `li` elements and multiplying by the total least one, it will reveal the last image that can be showed to the right.
 
 ```
                         Viewport
@@ -169,10 +169,9 @@ To know how much we can go to the right until the last image is showed, first we
 ```
 
 ##### Reset the values when no more images
-By using a conditional we read the current right position of the image's container, (before to being modified by the buttons actions) and:
+By using a conditional we read the current right position of the image's container, (before to being modified by the buttons actions) we know if there are more space to go, or it will need to go to the oposite side.
 
-* if is in 0: It will set the extreme right allowed position (the one that shows the last image). 
-* Else: It set the right position to 0.
+Example: if we want to go to the right and we are in the last image, the right position will be reset to 0.
 
 ## Technical spec
 
@@ -190,40 +189,46 @@ The images are setted in `li` that have the same dimensions, who in turn are in 
  </div>
 ```
 
+#### Pub/Sub events
+**Publishers**
+
+1. To know when the DOM is loaded.
+2. To know when the rigth button is pressed.
+3. To know when the left button is pressed.
+
+**Subscribers**
+
+1. To get the elements and obtaind width and length values.
+2. To add pixels to the right position in the images container.
+3. To substract pixels to the right position in the images container.
+
 #### Knowing the position of the last image 
-First we need to waint until the DOM is loaded and then we get the width of one of the `li` elements and then we will multiply this number by the total of `li` elements that we have least one.
+By getting the `li` items as an array object and then reading the width of the first item to multiply this value by the array.length less one we know where the last image is.
 
 ```
-var listItems, lastImage;
+VAR liItems = get all the li items of this project.
 
-document.addEventListener("DOMContentLoaded", function getExtremeRight() {
-    listItems = document.getElementsByTagName("LI");
-    lastImage = listItems[0].offsetWidth * (listItems.length - 1);
-    alert("working1");
-});
+When the DOM is loaded:
+liItems[0] width * (liItems.length -1);
 ```
 
 ##### Buttons are pressed
-To know when one of the buttons are pressed, we have an event Listener for each button that works when the user press them and it shoots a function that apply the changes to the position container.
+Working as a **Pub/Sub Pattern** the buttons publish when the click occurs and depending of which one is pressed the callbacks will be activated.
 
 ```
-<button id="right"><button>
-<button id="left"><button>
-```
-
-```
-document.getElementById("right").addEventListener("click", FUNCTION(){
-    Change the container position;
-});
-
-document.getElementById("left").addEventListener("click", FUNCTION(){
-    Change the container position;
-});
+Publiser: buttons onclick {
+  read the ID 
+  
+  SWITCH (ID){
+   rigth button: make rigth callback;
+   left button: make left callback;
+  }
+}
 ```
 
 ##### Controling the rigth position
 
-To move the container we set one function to each button but with an if conditional statement inside to know if there are more images to go.
+To move the container the subsciber callbacks react with a conditional statement to know if there are more images to go to add or remove pixels to the right position.
 
 * ###### Right Button 
 ```
@@ -251,11 +256,7 @@ FUNCTION leftButton() {
 ## Dependencies
 We have 3 components in here:
 
-**DOM elements** - depends of the stylesheet to have the desired appearance
 
-**The style sheet** - depends for the DOM to find the elements in which will apply the style.
-
-**The script file** - it needs to the DOM to get the elements, read the width of a single element and the length of all the elements.
 
 ## Operating ranges
 - Both, the viewport and the image's containers needs to have the same measures.
