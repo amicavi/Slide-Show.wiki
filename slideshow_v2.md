@@ -1,14 +1,14 @@
-#Slideshow V2
+# Slideshow V2
 
 There is a v1 of the slide show that only works with buttons and changing the display property, for this we'll make some improvements to get a better experience.
 
-##Problem
+## Problem
 Complete a slideshow project with specific requirements to practice and learn more.
 
-##Background
+## Background
 Previously we made a [version1](https://github.com/amicavi/Slide-Show) that only have a frame with images and two buttons, the movements were controlled with the display property and it hadn't special effects.
 
-##Constrains
+## Constrains
 
 - The buttons.
 	- Needs to be hidden and make transitions effect when the mouse is over the 	  image.
@@ -32,10 +32,10 @@ Previously we made a [version1](https://github.com/amicavi/Slide-Show) that only
 - The background design for the slideshow will be oxford solid color #393d42
 
 
-##Hypothesis
+## Hypothesis
 If I develop a slideshow with this specifications, I will learn more about how to modularize a problem, also I will practice to understand more the way that javascript works.
 
-##Solution proposal
+## Solution proposal
 We can divide the project in the following modules to discover the things that I need to learn or solve:
 
 #### Modules breakdown to discover the solution.
