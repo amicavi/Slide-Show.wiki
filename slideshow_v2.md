@@ -413,7 +413,7 @@ And we'll use `display: inline-blick` and `position: relative` to make them look
 
 To move the movement as an infinite carousel:
 
-** 1. First we'll set the left position and get the value to convert it to a number, like the following example: **
+**1. First we'll set the left position and get the value to convert it to a number, like the following example:**
 
 
 * After the DOM is loaded, we set the left position.
@@ -435,7 +435,7 @@ EVENT listener when the DOM content is load and active a FUNCTION
 	VAR thirdImage  = get its left position value;
 ```
 
-* And finally we get the values and convert them to numbers (we need one variable for each image because it will have differents positions)
+* And finally we get the values and convert them to numbers (we need one variable for each image because it will have different positions)
 
 ```
 	firstNumber  = get the number value of the firstImage VAR;
@@ -444,7 +444,7 @@ EVENT listener when the DOM content is load and active a FUNCTION
 	fourthNumber = get the number value of the firstImage VAR;
 ```
 
-** 2. Once we have the values for each image, when the user press one of the reel buttons it will change this values, reading first the actual value and then setting again, like the examples below that just apply to one image using the left button **
+**2. Once we have the values for each image, when the user presses one of the reel buttons it will change this values, reading first the actual value and then setting again, like the examples below that just apply to one image using the left button**
 
 ```
 	IF firstNumber is == than 0
@@ -457,7 +457,7 @@ EVENT listener when the DOM content is load and active a FUNCTION
 ```
 
 (Note: in the right button instead of substract we'll add the width value to the left property of each element)
-Example of the width and movement to the extreme roght:
+Example of the width and movement to the extreme right:
 
 ```
               - 240px     - 240px     - 240px     - 240px
@@ -476,7 +476,7 @@ Example of the width and movement to the extreme roght:
 
 ```
 
-** 3. And finally to make the desire effect, we'ill apply the transition effect with 3 seconds as duration and the linear effect, also with the corresponding prefixes, like the example below:**
+**3. And finally to make the desired effect, we'ill apply the transition effect with 3 seconds as duration and the linear effect, also with the corresponding prefixes, like the example below:**
 
 ```
 reelImages {
@@ -487,7 +487,7 @@ reelImages {
 (we use 0px as the value for the left position because we already are changing this values from javascript)
 
 **Now to make them match with the main image when the user press one of them**
-we'll set an independent funtion for each thumbnail, that will indicate to the <ul> container its left position knowing the specific position for each match.
+we'll set an independent function for each thumbnail, that will indicate to the <ul> container its left position knowing the specific position for each match.
 
 ```
 FUNCTION moveTheRightPosition
@@ -497,9 +497,9 @@ FUNCTION moveTheRightPosition
 
 
 #### Text box
-To get the match between the display image and his text description, we can know which image is being showing just with the value of the right position of the container, because we control the container with that. So we just need to know what is that value.
+To get the match between the display image and his text description, we can know which image is being shown just with the value of the right position of the container, because we control the container with that. So we just need to know what is that value.
 
-First we need to wait until the DOM is charged, then just read it and finnaly apply it with a swich statement.
+First, we need to wait until the DOM is charged, then just read it and finally apply it with a switch statement.
 
 ```
 EVENT content DOM load
@@ -509,10 +509,10 @@ Function rightPosition
 	get the ul container and read its right position
 ```
 
-As we know the switch statement can receive "strings" as expresions, so we don't need to transform the right position value into a integral.
-Also we made a independent function to call it every time that the main images of the slide show are change.
+As we know the switch statement can receive "strings" as expressions, so we don't need to transform the right position value into an integral.
+Also, we made an independent function to call it every time that the main images of the slide show change.
 
-The following is an example about how we'll apply the text to match.
+The following is an example of how we'll apply the text to match.
 
 ```
 FUNCTION changeText (leftPosition)
